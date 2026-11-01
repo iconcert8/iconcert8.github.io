@@ -93,82 +93,68 @@
     <div class="m-4 d-flex justify-content-center">
       <div class="d-inline-block limit-width w-100">
         <div class="section-head"><h2>📋 해온 일</h2></div>
-        <div class="section-desc">한 일과 결과 위주로 모았어요.</div>
+        <div class="section-desc">한 일과 결과 위주로 모았다.</div>
         <div class="done">
-          <div class="company"><strong>그립컴퍼니</strong><span class="fs-7 text-secondary">2023.04 ~ 현재 · 라이브 커머스 SaaS 서버·인프라</span></div>
+          <div class="company"><strong>그립컴퍼니</strong><span class="fs-7 text-secondary">2023.04 ~ 현재 · 라이브 커머스 SaaS 백엔드</span></div>
           <div class="row">
               <div class="col-md-6">
-                <div class="cat-title">안정성·장애 대응</div>
+                <div class="cat-title">관측성</div>
                 <ul>
-                  <li>고부하 재시작 연쇄의 원인을 liveness 구조로 규명, 10개 서비스 프로브 구조 개편 (재현 실험 실패율 <strong>97% → 0%</strong>)</li>
-                  <li>Parallel GC → G1GC, 힙 비율 할당 8개 서버 적용 (STW <strong>500ms~1s → 10ms 이하</strong>)</li>
+                  <li>공용 로깅 라이브러리 개발</li>
+                  <li>로그 시스템 구축 (Alloy · Loki · Tempo)</li>
+                  <li>알림 서버 개발 (Kotlin, Spring Boot)</li>
                 </ul>
               </div>
               <div class="col-md-6">
                 <div class="cat-title">트래픽·성능</div>
                 <ul>
-                  <li>ALB 로그 분석으로 진입 트래픽 분리, 리스너 규칙 순서 조정 (같은 동접 대비 LCU <strong>약 10~20%↓</strong>, 평시 규칙 검사 <strong>약 70%↓</strong>)</li>
+                  <li>동접 약 <strong>6만 명</strong> 라이브 방송 트래픽 대응</li>
+                  <li>ALB 분리 (LCU <strong>약 10~20%↓</strong>)</li>
                   <li>Redis 병목을 로컬 캐시로 전환 (Redis 호출 <strong>30%↓</strong>)</li>
-                  <li>서버 기동 웜업 적용 (증설 직후 순간 지연 <strong>약 40%↓</strong>)</li>
+                  <li>Parallel GC → G1GC (STW <strong>1초 → 10ms 이하</strong>)</li>
                 </ul>
               </div>
               <div class="col-md-6">
                 <div class="cat-title">인프라·비용</div>
                 <ul>
-                  <li>EKS 1.34 → 1.36 <strong>무중단</strong> 업그레이드 (Terraform 단계별 apply)</li>
-                  <li>Aurora MySQL 5.7 → 8.0 블루/그린 전환, 마이너 업그레이드 (리허설·런북 작성)</li>
-                  <li>RabbitMQ 3.11 → 4.1 블루/그린 전환, 앱 재연결 로직으로 MQ 재기동 시 전 서버 재시작 제거</li>
                   <li>30일 실측 기반 전 서비스 리사이징 (월 비용 <strong>−43%</strong>)</li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <div class="cat-title">관측성</div>
-                <ul>
-                  <li>공용 로깅 라이브러리 개발. JSON 구조화 로그, 민감값 마스킹, trace_id 주입</li>
-                  <li>사실상 없던 로그 수집을 전 서비스 Alloy → Loki로 구축, trace_id 하나로 로그·트레이스 연결 조회</li>
-                  <li>앱 알림과 Grafana 알림을 통합하는 알림 서버 개발 (Kotlin, Spring Boot)</li>
+                  <li>VOD 변환 서버를 k8s Job 구조로 전환 (상시 비용 <strong>−78%</strong>)</li>
+                  <li>EKS 1.34 → 1.36 <strong>무중단</strong> 업그레이드</li>
+                  <li>Aurora MySQL 5.7 → 8.0, RabbitMQ 3.11 → 4.1 블루/그린 업그레이드</li>
                 </ul>
               </div>
               <div class="col-md-6">
                 <div class="cat-title">AI</div>
                 <ul>
                   <li>실시간 AI 자막·다국어 번역 서버 개발</li>
-                  <li>라이브 AI 챗봇(RAG) 서버 개발. 검색 누락 원인을 측정으로 규명해 답변 품질 개선</li>
-                  <li>자막 끊김 튜닝 (문장 끝에서 끝나는 자막 <strong>62% → 74%</strong>)</li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <div class="cat-title">미디어</div>
-                <ul>
-                  <li>스트림 서버 분배를 사용률 기준으로 바꿔 특정 서버 디스크 포화 해소</li>
+                  <li>라이브 AI 챗봇(RAG) 서버 개발</li>
                 </ul>
               </div>
           </div>
 
           <div class="company mt-2"><strong>비카누스</strong><span class="fs-7 text-secondary">2019.09 ~ 2022.02 · 제품개발연구소 연구원</span></div>
           <ul>
-            <li><a href="/work/roboscan.html">RoboScan</a> 책임 개발. 로봇·스캐너·공장 설비 5개 모듈 다중 프로세스 시스템 설계·개발, <strong>실제 공장 생산라인 적용</strong></li>
-            <li>역기구학 3D 로봇 시뮬레이터 개발, 실물 로봇 대신 시뮬레이터로 티칭</li>
-            <li>EdgeV 개발. 센서 데이터 취득·적재·시각화, 연구기관 센서 모니터링에 활용</li>
-            <li>3D 메탈 프린팅 CAM 개발. NC-Code 인터프리터, 가공 경로 3D 시뮬레이션</li>
+            <li><a href="/work/roboscan.html">RoboScan</a>(로봇 품질검증 시스템) 책임 개발, <strong>실제 공장 생산라인 적용</strong></li>
+            <li>6축 로봇 3D 시뮬레이터 개발</li>
+            <li>EdgeV(센서 데이터 수집·시각화) 개발</li>
           </ul>
         </div>
 
-        <div class="section-head mt-5"><h2>🧩 문제를 풀었던 일</h2><span class="text-secondary fs-7">7</span></div>
-        <div class="section-desc">무슨 문제가 있었고, 원인을 어떻게 찾았고, 무엇을 했는지. 눌러서 자세히 볼 수 있어요.</div>
-        <a class="story" href="/work/restart-storm.html">
-          <div class="story-emoji">🔁</div>
+        <div class="section-head mt-5"><h2>🧩 문제를 풀었던 일</h2><span class="text-secondary fs-7">9</span></div>
+        <div class="section-desc">무슨 문제가 있었고, 원인을 어떻게 찾았고, 무엇을 했는지. 눌러서 자세히 볼 수 있다.</div>
+        <a class="story" href="/work/observability.html">
+          <div class="story-emoji">📡</div>
           <div class="story-body">
-            <strong>트래픽이 몰리자 서버가 계속 재시작됐다</strong>
-            <div class="fs-7 text-secondary">liveness 체크가 살아 있는 서버를 죽이고 있었습니다. 재현 실험에서 요청 실패율 97% → 0%</div>
+            <strong>로그가 없어서 장애를 볼 수 없었다</strong>
+            <div class="fs-7 text-secondary">공용 로깅 라이브러리부터 수집·알림까지. trace_id 하나로 요청을 끝까지 따라간다</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
-        <a class="story" href="/work/rag-chatbot.html">
-          <div class="story-emoji">🤖</div>
+        <a class="story" href="/work/traffic.html">
+          <div class="story-emoji">🚦</div>
           <div class="story-body">
-            <strong>챗봇이 상품 가격을 모른다고 했다</strong>
-            <div class="fs-7 text-secondary">리랭커를 붙이기 전에 먼저 측정했습니다. 원인은 근사 검색 누락과 숫자를 모르는 임베딩</div>
+            <strong>방송 시작 순간 몰리는 트래픽 받기</strong>
+            <div class="fs-7 text-secondary">ALB 로그로 어디를 뗄지 정했다. ALB 분리, 규칙 순서, 캐시 웜업의 함정</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
@@ -180,11 +166,35 @@
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
+        <a class="story" href="/work/rag-chatbot.html">
+          <div class="story-emoji">🤖</div>
+          <div class="story-body">
+            <strong>챗봇이 상품 가격을 모른다고 했다</strong>
+            <div class="fs-7 text-secondary">리랭커를 붙이기 전에 먼저 측정했다. 원인은 근사 검색 누락과 숫자를 모르는 임베딩</div>
+          </div>
+          <i class="bi bi-chevron-right story-arrow"></i>
+        </a>
+        <a class="story" href="/work/restart-storm.html">
+          <div class="story-emoji">🔁</div>
+          <div class="story-body">
+            <strong>트래픽이 몰리자 서버가 계속 재시작됐다</strong>
+            <div class="fs-7 text-secondary">liveness 체크가 살아 있는 서버를 죽이고 있었다. 재현 실험에서 요청 실패율 97% → 0%</div>
+          </div>
+          <i class="bi bi-chevron-right story-arrow"></i>
+        </a>
+        <a class="story" href="/work/vod-trans.html">
+          <div class="story-emoji">🎬</div>
+          <div class="story-body">
+            <strong>요청이 몰리면 VOD 변환이 줄을 섰다</strong>
+            <div class="fs-7 text-secondary">상시 서버 3대의 순차 처리를 메시지 1건 = 작업 1개로. 상시 비용 −78%</div>
+          </div>
+          <i class="bi bi-chevron-right story-arrow"></i>
+        </a>
         <a class="story" href="/work/infra-upgrade.html">
           <div class="story-emoji">🧰</div>
           <div class="story-body">
             <strong>멈추면 안 되는 DB·k8s 업그레이드</strong>
-            <div class="fs-7 text-secondary">Aurora, RabbitMQ, EKS. 위험한 건 당일 밖으로 빼고 리허설로 시간을 쟀습니다</div>
+            <div class="fs-7 text-secondary">Aurora, RabbitMQ, EKS. 위험한 건 당일 밖으로 빼고 리허설로 시간을 쟀다</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
@@ -196,19 +206,11 @@
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
-        <a class="story" href="/work/traffic.html">
-          <div class="story-emoji">🚦</div>
-          <div class="story-body">
-            <strong>방송 시작 순간 몰리는 트래픽 받기</strong>
-            <div class="fs-7 text-secondary">ALB 로그로 어디를 뗄지 정했습니다. ALB 분리, 규칙 순서, 캐시 웜업의 함정</div>
-          </div>
-          <i class="bi bi-chevron-right story-arrow"></i>
-        </a>
         <a class="story" href="/work/roboscan.html">
           <div class="story-emoji">🦾</div>
           <div class="story-body">
-            <strong>혼자 만든 로봇 품질검증 시스템</strong>
-            <div class="fs-7 text-secondary">비카누스. 모듈 5개 통신, 역기구학 시뮬레이터, 원인 모를 버그는 구조를 바꿔서</div>
+            <strong>로봇 품질검증 시스템과 6축 로봇 시뮬레이터</strong>
+            <div class="fs-7 text-secondary">비카누스. 역기구학(Inverse Kinematics)을 공부해 6축 로봇 시뮬레이터를 만들고, 모듈 5개를 이은 품질검증 시스템을 공장에 적용했다</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
