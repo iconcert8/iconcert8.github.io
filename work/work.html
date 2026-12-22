@@ -60,38 +60,11 @@
         color: #BBBBBB;
         flex-shrink: 0;
       }
-      .done{
-        background-color: #F7F7F8;
-        border-radius: 16px;
-        padding: 20px;
-      }
-      .company{
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        padding-bottom: 8px;
-        margin-bottom: 12px;
-        border-bottom: 1px solid #E4E4E4;
-      }
-      .cat-title{
-        font-size: 0.85em;
-        font-weight: bold;
-        margin-bottom: 4px;
-      }
-      .detail{
-        margin-left: 4px;
-        white-space: nowrap;
+      .about-link{
         color: #666666;
         text-decoration: none;
       }
-      .detail:hover{ color: black; }
-      .detail i{ font-size: 0.85em; }
-      .done ul{
-        font-size: 0.8em;
-        padding-left: 18px;
-        margin-bottom: 16px;
-        color: #333333;
-      }
+      .about-link:hover{ color: black; }
     </style>
   </head>
   <body>
@@ -100,61 +73,32 @@
     <p class="text-center" style="font-size: small">iconcert8's log</p>
     <div class="m-4 d-flex justify-content-center">
       <div class="d-inline-block limit-width w-100">
-        <div class="section-head"><h2>📋 해온 일</h2></div>
-        <div class="section-desc">한 일과 결과 위주로 모았다.</div>
-        <div class="done">
-          <div class="company"><strong>그립컴퍼니</strong><span class="fs-7 text-secondary">2023.04 ~ 현재 · 라이브 커머스 SaaS 백엔드</span></div>
-          <div class="row">
-              <div class="col-md-6">
-                <div class="cat-title">관측성</div>
-                <ul>
-                  <li>공용 로깅 라이브러리 개발</li>
-                  <li>로그 시스템 구축 (Alloy · Loki · Tempo) <a class="detail" href="/work/observability.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                  <li>알림 서버 개발 (Kotlin, Spring Boot)</li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <div class="cat-title">트래픽·성능</div>
-                <ul>
-                  <li>동접 약 <strong>6만 명</strong> 라이브 방송 트래픽 대응 <a class="detail" href="/work/traffic.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                  <li>ALB 분리 (LCU <strong>약 10~20%↓</strong>)</li>
-                  <li>응답 속도·부하를 고려한 로컬 캐시 도입 (Redis 호출 <strong>30%↓</strong>)</li>
-                  <li>Parallel GC → G1GC (STW <strong>1초 → 10ms 이하</strong>) <a class="detail" href="/work/gc.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <div class="cat-title">인프라·비용</div>
-                <ul>
-                  <li>30일 실측 기반 전 서비스 리사이징 (월 비용 <strong>−43%</strong>) <a class="detail" href="/work/resizing.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                  <li>VOD 변환 서버를 k8s Job 구조로 전환 (상시 비용 <strong>−78%</strong>) <a class="detail" href="/work/vod-trans.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                  <li>EKS 1.34 → 1.36 <strong>무중단</strong> 업그레이드</li>
-                  <li>Aurora MySQL 5.7 → 8.0, RabbitMQ 3.11 → 4.1 블루/그린 업그레이드 <a class="detail" href="/work/infra-upgrade.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                </ul>
-              </div>
-              <div class="col-md-6">
-                <div class="cat-title">AI</div>
-                <ul>
-                  <li>실시간 AI 자막·다국어 번역 서버 개발</li>
-                  <li>라이브 AI 챗봇(RAG) 서버 개발 <a class="detail" href="/work/rag-chatbot.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-                </ul>
-              </div>
-          </div>
-
-          <div class="company mt-2"><strong>비카누스</strong><span class="fs-7 text-secondary">2019.09 ~ 2022.02 · 제품개발연구소 연구원</span></div>
-          <ul>
-            <li>RoboScan(로봇 품질검증 시스템) 개발, <strong>실제 공장 생산라인 적용</strong> <a class="detail" href="/work/roboscan.html">자세히<i class="bi bi-chevron-right"></i></a></li>
-            <li>6축 로봇 3D 시뮬레이터 개발</li>
-            <li>EdgeV(센서 데이터 수집·시각화) 개발</li>
-          </ul>
+        <div class="section-head"><h2>🧩 문제를 풀었던 일</h2><span class="text-secondary fs-7">11</span></div>
+        <div class="section-desc">
+          무슨 문제가 있었고, 원인을 어떻게 찾았고, 무엇을 했는지.
+          <a class="about-link" href="/about/about.html#career">해온 일 전체는 About에<i class="bi bi-chevron-right"></i></a>
         </div>
-
-        <div class="section-head mt-5"><h2>🧩 문제를 풀었던 일</h2><span class="text-secondary fs-7">9</span></div>
-        <div class="section-desc">무슨 문제가 있었고, 원인을 어떻게 찾았고, 무엇을 했는지. 눌러서 자세히 볼 수 있다.</div>
+        <a class="story" href="/work/load-test.html">
+          <div class="story-emoji">🧨</div>
+          <div class="story-body">
+            <strong>한 서버가 느려지자 전부 멈췄다</strong>
+            <div class="fs-7 text-secondary">부하 테스트로 찾은 장애 전파 경로 두 개. 고친 뒤 동접 약 8만 명 방송을 서버 재시작 없이 처리했다</div>
+          </div>
+          <i class="bi bi-chevron-right story-arrow"></i>
+        </a>
+        <a class="story" href="/work/live-cache.html">
+          <div class="story-emoji">🔥</div>
+          <div class="story-body">
+            <strong>시청자가 오기 전에 캐시를 채운다</strong>
+            <div class="fs-7 text-secondary">라이브는 언제 몰릴지 미리 안다. 캐시 웜업과 불필요한 요청 정리로 시청당 요청 −20%</div>
+          </div>
+          <i class="bi bi-chevron-right story-arrow"></i>
+        </a>
         <a class="story" href="/work/observability.html">
           <div class="story-emoji">📡</div>
           <div class="story-body">
             <strong>로그가 없어서 장애를 볼 수 없었다</strong>
-            <div class="fs-7 text-secondary">공용 로깅 라이브러리부터 수집·알림까지. trace_id 하나로 요청을 끝까지 따라간다</div>
+            <div class="fs-7 text-secondary">서버가 내려가면 같이 사라지던 로그를 14개 서비스에서 모으기까지. 로깅 라이브러리, 수집, 알림</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
@@ -162,7 +106,7 @@
           <div class="story-emoji">🚦</div>
           <div class="story-body">
             <strong>방송 시작 순간 몰리는 트래픽 받기</strong>
-            <div class="fs-7 text-secondary">ALB 로그로 어디를 뗄지 정했다. ALB 분리, 규칙 순서, 캐시 웜업의 함정</div>
+            <div class="fs-7 text-secondary">ALB 로그로 어디를 뗄지 정했다. 방송용·통계용 ALB 분리와 규칙 순서. LCU 700 → 480</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>
@@ -170,7 +114,7 @@
           <div class="story-emoji">💸</div>
           <div class="story-body">
             <strong>쓰지도 않는 자원에 돈을 내고 있었다</strong>
-            <div class="fs-7 text-secondary">30일 실측으로 다시 잰 서버 사이즈. 월 비용 −43%</div>
+            <div class="fs-7 text-secondary">30일 실측으로 다시 잰 서버 사이즈. Fargate 비용 −43%</div>
           </div>
           <i class="bi bi-chevron-right story-arrow"></i>
         </a>

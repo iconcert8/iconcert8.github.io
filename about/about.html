@@ -16,6 +16,48 @@
       }
       .work-link:hover{ color: black; }
       .work-link i{ font-size: 0.85em; }
+      #career{ scroll-margin-top: 60px; }
+      .done{
+        background-color: #F7F7F8;
+        border-radius: 16px;
+        padding: 20px;
+      }
+      .company{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: baseline;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid #E4E4E4;
+      }
+      .cat-title{
+        font-size: 0.85em;
+        font-weight: bold;
+        margin-bottom: 4px;
+      }
+      .cat-title span{
+        margin-left: 4px;
+        font-weight: normal;
+        color: #1F8F88;
+      }
+      .done ul{
+        font-size: 0.8em;
+        padding-left: 18px;
+        margin-bottom: 16px;
+        color: #333333;
+      }
+      .detail{
+        margin-left: 4px;
+        white-space: nowrap;
+        color: #666666;
+        text-decoration: none;
+      }
+      .detail:hover{ color: black; }
+      .detail i{ font-size: 0.85em; }
+      .stack{ font-size: 0.9em; }
+      .stack dt{ font-weight: bold; }
+      .stack dd{ color: #333333; }
     </style>
   </head>
   <body>
@@ -24,12 +66,13 @@
       <img style="height:150px;" src="./img/iconcert8.png">
       <a class="link" href="https://github.com/iconcert8" target="_blank"><i class="bi bi-github"></i> iconcert8</a>
       <a class="link"><i class="bi bi-envelope-at"></i> iconcert8@gmail.com</a>
-      <span style="font-size: x-small; color: gray;">Last updated 2026-11-15</span>
+      <span style="font-size: x-small; color: gray;">Last updated 2026-12-22</span>
     </div>
     <div class="m-4 d-flex justify-content-center">
       <div class="d-inline-block limit-width">
         <p>
-          <strong>6년 차 소프트웨어 엔지니어</strong>👷로 백엔드 개발을 하고 있습니다.<br>
+          <strong>트래픽이 몰려도 버티는 서버</strong>를 만드는 백엔드 개발자입니다. (경력 약 6년)<br>
+          장애와 성능 문제의 원인을 지표와 실험으로 찾아 고칩니다.
           <div class="m-1">
             <div class="mb-1">
               <strong>목적</strong>을 잃지 않습니다.
@@ -45,66 +88,81 @@
                 내가 한 작업, 고민을 옆 동료가 모두 알고 있게 만듭니다.
               </div>
             </div>
-            <div class="mb-1">
-              <strong>안정화</strong>에 관심이 많습니다.
-              <div class="p-1 fs-7 text-secondary-emphasis">
-                옵저버빌리티를 고민합니다.<br>
-                고가용성을 고민합니다.
-              </div>
-            </div>
           </div>
         </p>
         <br>
-        <div class="d-flex align-items-baseline flex-wrap gap-3 mb-2">
+        <div id="career" class="d-flex align-items-baseline flex-wrap gap-3 mb-2">
           <h1 class="m-0">Career</h1>
-          <a class="work-link" href="/work/work.html">자세히 보기<i class="bi bi-chevron-right"></i></a>
+          <a class="work-link" href="/work/work.html">문제를 풀었던 일<i class="bi bi-chevron-right"></i></a>
         </div>
-        <div class="row">
-          <div class="m-1">
-            <strong>그립컴퍼니(Grip Company)</strong> <span class="fs-7 text-secondary-emphasis">2023.04 ~ 현재</span>
-            <div class="fs-7">라이브 커머스 SaaS 서버·인프라 개발</div>
-            <div class="p-1 fs-7 text-secondary-emphasis">
-              - 고트래픽 라이브 방송 대응, 서버 안정화<br>
-              - AWS EKS·Aurora·RabbitMQ 운영과 업그레이드<br>
-              - 로그·트레이스·알림 체계 구축<br>
-              - 실측 기반 리소스 사이징, 비용 절감<br>
-              - AI 자막·번역, AI 챗봇 서버 개발
+        <div class="done">
+          <div class="company"><strong>그립컴퍼니(Grip Company)</strong><span class="fs-7 text-secondary">2023.04 ~ 현재 · 라이브 커머스 SaaS 백엔드</span></div>
+          <div class="row">
+            <div class="col-md-6">
+              <div class="cat-title">대규모 트래픽 대응<span>동접 약 8만 명 방송을 서버 재시작 없이 처리</span></div>
+              <ul>
+                <li>부하 테스트로 장애 전파 경로 수정 <a class="detail" href="/work/load-test.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>시청 페이지 요청 <strong>−20%</strong>, 방송 전 캐시 웜업 <a class="detail" href="/work/live-cache.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>방송용·통계용 ALB 분리 (LCU <strong>700 → 480</strong>) <a class="detail" href="/work/traffic.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>과부하 때 서버가 연달아 재시작되던 문제 해결 <a class="detail" href="/work/restart-storm.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>Parallel GC → G1GC (STW <strong>1초 → 10ms 이하</strong>) <a class="detail" href="/work/gc.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <div class="cat-title">관측성<span>유실되던 로그를 14개 서비스에서 수집</span></div>
+              <ul>
+                <li>로그·트레이스 수집 구축 (Alloy · Loki · Tempo) <a class="detail" href="/work/observability.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>공용 로깅 라이브러리 개발</li>
+                <li>앱과 Grafana 알림을 합친 통합 알림 서버 개발</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <div class="cat-title">인프라·비용<span>운영 AWS 청구액 월 −18%</span></div>
+              <ul>
+                <li>앱 서버 스펙 재산정 (Fargate <strong>−43%</strong>, 추정 단가 기준) <a class="detail" href="/work/resizing.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>영상 서버 시간대별 자동 교대, 무중단 배포</li>
+                <li>VOD 변환 서버를 k8s Job 구조로 전환 (상시 비용 <strong>−78%</strong>) <a class="detail" href="/work/vod-trans.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>EKS 1.34 → 1.36 무중단 업그레이드, Aurora·RabbitMQ 블루/그린 전환 <a class="detail" href="/work/infra-upgrade.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <div class="cat-title">DB·API 성능<span>쓰기 DB QPS 276 → 103</span></div>
+              <ul>
+                <li>슬로우 쿼리 수집과 개선</li>
+                <li>읽기 전용 트랜잭션 라우팅 복구</li>
+                <li>로컬 캐시 도입 (Redis 호출 <strong>−30%</strong>) <a class="detail" href="/work/live-cache.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <div class="cat-title">서비스 기능</div>
+              <ul>
+                <li>라이브 AI 챗봇(RAG) 서버 <a class="detail" href="/work/rag-chatbot.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+                <li>실시간 AI 자막·번역 서버 (음성 인식 이중화)</li>
+                <li>채팅 고정 서버</li>
+              </ul>
             </div>
           </div>
-          <div class="m-1">
-            <strong>개인 프로젝트</strong> <span class="fs-7 text-secondary-emphasis">2022.03 ~ 2022.09 (6개월)</span>
-            <div class="fs-7">커뮤니티 앱, 게임 앱</div>
-            <div class="p-1 fs-7 text-secondary-emphasis">
-              - Flutter 앱 개발<br>
-              - Firebase 서버리스 개발
-            </div>
-          </div>
-          <div class="m-1">
-            <strong>비카누스(Vcanus)</strong> <span class="fs-7 text-secondary-emphasis">2019.09 ~ 2022.02 (2년 5개월)</span>
-            <div class="fs-7">데이터 가공/처리/모니터링 솔루션</div>
-            <div class="p-1 fs-7 text-secondary-emphasis">
-              - 로봇·스캐너 품질검증 시스템 개발 (실제 공장 생산라인 적용)<br>
-              - 3D 로봇 시뮬레이션 개발<br>
-              - 진동 센서 데이터 추출 및 가공
-            </div>
-          </div>
+
+          <div class="company mt-2"><strong>개인 프로젝트</strong><span class="fs-7 text-secondary">2022.03 ~ 2022.09 · 커뮤니티 앱, 게임 앱</span></div>
+          <ul>
+            <li>Flutter 앱 개발, Firebase 서버리스 개발</li>
+          </ul>
+
+          <div class="company mt-2"><strong>비카누스(Vcanus)</strong><span class="fs-7 text-secondary">2019.09 ~ 2022.02 · 제품개발연구소 연구원</span></div>
+          <ul class="mb-0">
+            <li>RoboScan(로봇·스캐너 품질검증 시스템) 개발, <strong>실제 공장 생산라인 적용</strong> <a class="detail" href="/work/roboscan.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+            <li><strong>역기구학(Inverse Kinematics)</strong> 직접 구현, 6축 로봇 3D 시뮬레이터 개발 <a class="detail" href="/work/roboscan.html">자세히<i class="bi bi-chevron-right"></i></a></li>
+            <li>EdgeV(센서 데이터 수집·적재·시각화) 개발</li>
+          </ul>
         </div>
         <br><br>
         <h1>Stack</h1>
-        <div class="row m-1">
-          <div class="col-md-3 col-sm-4 col-6">Java</div>
-          <div class="col-md-3 col-sm-4 col-6">Kotlin</div>
-          <div class="col-md-3 col-sm-4 col-6">Spring Boot</div>
-          <div class="col-md-3 col-sm-4 col-6">MySQL</div>
-          <div class="col-md-3 col-sm-4 col-6">MongoDB</div>
-          <div class="col-md-3 col-sm-4 col-6">Redis</div>
-          <div class="col-md-3 col-sm-4 col-6">RabbitMQ</div>
-          <div class="col-md-3 col-sm-4 col-6">AWS</div>
-          <div class="col-md-3 col-sm-4 col-6">Kubernetes</div>
-          <div class="col-md-3 col-sm-4 col-6">Docker</div>
-          <div class="col-md-3 col-sm-4 col-6">Terraform</div>
-          <div class="col-md-3 col-sm-4 col-6">Grafana, Loki, Prometheus</div>
-        </div>
+        <dl class="row m-1 stack">
+          <dt class="col-sm-3">백엔드</dt><dd class="col-sm-9">Kotlin, Java, Spring Boot, JPA, QueryDSL</dd>
+          <dt class="col-sm-3">데이터·메시징</dt><dd class="col-sm-9">Aurora MySQL, Redis, MongoDB, RabbitMQ</dd>
+          <dt class="col-sm-3">인프라</dt><dd class="col-sm-9">AWS EC2, EKS, S3, Terraform, Jenkins</dd>
+          <dt class="col-sm-3">관측성</dt><dd class="col-sm-9">Prometheus, Grafana, Loki, Tempo, Alloy, OpenTelemetry</dd>
+        </dl>
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" integrity="sha384-w76AqPfDkMBDXo30jS1Sgez6pr3x5MlQ1ZAGC+nuZB+EYdgRZgiwxhTBTkF7CXvN" crossorigin="anonymous"></script>

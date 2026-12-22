@@ -8,8 +8,8 @@ https://iconcert8.github.io
 
 | 메뉴 | 경로 | 내용 |
 |---|---|---|
-| About | `/about/about.html` | 소개, 경력, 스택 |
-| Work | `/work/work.html` | 문제를 풀었던 일(상세 글), 해온 일 목록 |
+| About | `/about/about.html` | 소개, 경력과 해온 일 목록(상세 글로 링크), 스택 |
+| Work | `/work/work.html` | 문제를 풀었던 일(상세 글) |
 
 메인(`index.html`)의 어항은 클릭하면 먹이를 주는 작은 게임입니다.
 
@@ -19,7 +19,7 @@ https://iconcert8.github.io
 index.html              메인
 about/                  소개 페이지
 work/
-  work.html             Work 목록 (문제를 풀었던 일 + 해온 일)
+  work.html             Work 목록 (문제를 풀었던 일)
   work-template.js      상세 글 공통 레이아웃 (head, 상단 nav, 제목·기간)
   *.html                상세 글
 js/
@@ -54,7 +54,7 @@ css/global.css          공통 스타일
    </html>
    ```
 
-2. `work/work.html`의 "문제를 풀었던 일"에 링크를 추가합니다. 최근 것, 임팩트 큰 것을 위로 둡니다.
+2. `work/work.html`의 "문제를 풀었던 일"에 링크를 추가하고 개수를 고칩니다. `about/about.html`의 해당 항목에도 "자세히" 링크를 답니다. 최근 것, 임팩트 큰 것을 위로 둡니다.
 
 ## 쓸 때 지키는 것
 

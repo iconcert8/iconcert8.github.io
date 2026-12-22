@@ -158,6 +158,10 @@ function body(contentTitle, contentDate){
         <span><i class="bi bi-arrow-left"></i> 다른 일 보기</span>
         <span class="fs-7 text-secondary">Work 목록</span>
       </a>
+      <a class="post-back" style="margin-top: 10px" href="/about/about.html#career">
+        <span><i class="bi bi-person"></i> 해온 일 전체 보기</span>
+        <span class="fs-7 text-secondary">About</span>
+      </a>
     </div>
   `;
 
